@@ -13,7 +13,12 @@ ESERAMair に搭載の Raspiberry Pi Picoのファームウェア更新手順を
 
 ### 1. Pico FW イメージをダウンロードする
 
-<a href="../../../releases">Releases</a>から `eseramair-pico-{VER}.uf2` (以下、`eseramair-pico.uf2`)をダウンロードします。
+[Releases](https://github.com/t-bucchi/ESERAMair/releases) から **.uf2 ファイル**をダウンロードします。
+
+> [!NOTE]
+> Releases の中には `experimental:` で始まる実験版が含まれています。正式リリースは `pico vX.X, rom vX.X.X`のようなタイトルになっています。
+>
+> 正式版も実験版も .uf2 ファイルの書き込み方法は同じです。
 
 ### 2. カートリッジを開ける
 
@@ -32,9 +37,9 @@ Pico上にある BOOTSEL と書かれたスイッチを押しながら micro USB
 
 LEDは消灯したままになり、PCにUSBドライブが認識されると思います。
 
-### 4. USBドライブに eseramair-pico.uf2 をコピーする
+### 4. USBドライブに .uf2 ファイルをコピーする
 
-認識したUSBドライブを開いて、1 でダウンロードした `eseramair-pico.uf2` をコピーしてください。
+認識したUSBドライブを開いて、1 でダウンロードした .uf2 ファイルをコピーしてください。
 
 コピーが完了するとともにドライブが消え、LEDが点滅し始めるはずです。
 
@@ -56,7 +61,7 @@ version は特に指定はありません。最新バージョンで良いと思
 
 ### 2. Pico FW イメージをダウンロードする
 
-<a href="../../../releases">Releases</a>から `eseramair-pico-{VER}.uf2` (以下、`eseramair-pico.uf2`)をダウンロードします。
+[方法1のダウンロード手順](#1-pico-fw-イメージをダウンロードする)と同様に、**.uf2 ファイル**をダウンロードします。
 
 ダウンロードしたファイルは picotool を同じディレクトリにおいてください。
 
@@ -67,10 +72,10 @@ micro USB で ESERAMair と PC を接続してください。
 
 ### 4. picotool で書き込む
 
-コマンドラインで `picotool` や `eseramair-pico.uf2` をダウンロードしたディレクトリに移動し、以下のコマンドを実行してください。
+コマンドラインで `picotool` や **.uf2 ファイル** をダウンロードしたディレクトリに移動し、以下のコマンドを実行してください。
 
 ```sh
-picotool load -fx eseramair-pico.uf2
+picotool load -fx XXXXXXXXX.uf2
 ```
 
 書き込みが完了すると Pico が再起動し、LEDが点滅し始めるはずです。

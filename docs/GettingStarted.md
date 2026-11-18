@@ -85,7 +85,14 @@ mDNS が使えない環境(別のサブネットなど)ではこの IPアドレ�
 
 デフォルトでDHCPでIPアドレスを取得しますが、固定IPでの設定も可能です。 ([USBCLI.mdのipコマンド](USBCLI.md#ip)を参照)
 
-## Nextor ROMイメージの書き込み
+お疲れ様でした。USB経由の操作はここまでです。
+
+
+## Nextor ROMイメージの書き込み (RAMディスクとして使う場合)
+
+ESERAMair はメガロムカートリッジと、RAMディスクカートリッジとして使うことができます。
+
+ここでは、ESERAMair を 896kB のRAMディスクカートリッジとして使ってみましょう。
 
 ※ここからは USB 経由での電源供給だけでなく、MSXに装着して電源を入れることでも同様の操作が可能です。
 
@@ -101,7 +108,12 @@ Nextor を使うには、MegaROMモードで8kバンク設定である必要が�
 
 ### 2. ROMイメージをダウンロードする
 
-<a href="../../../releases">Releases</a>から `nextor-eseramair-{VER}.rom` (以下、`nextor-eseramair.rom`)をダウンロードします。
+[Releases/latest](https://github.com/t-bucchi/ESERAMair/releases/latest) から、Nextor ROM `nextor-eseramair-{VER}.rom` (以下、`nextor-eseramair.rom`) をダウンロードします。
+
+> [!NOTE]
+> Releases の中には `experimental:` で始まる実験版が含まれています。正式リリースは `pico vX.X, rom vX.X.X`のようなタイトルになっています。
+>
+> また、最新の正式リリースには **Latest** の印があるのでそれを参考に最新をダウンロードしてください。
 
 ### 3. ブラウザからESERAMairにアクセスする
 
