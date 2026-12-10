@@ -75,6 +75,8 @@ MSX 界隈では有名な「**似非RAMディスク**」に WiFi 機能を持た
 
 1. [Introduction](docs/Introduction.md)
 1. [Getting Started](docs/GettingStarted.md)
+   1. [RAMディスクとして使う方法](docs/ESERAMdisk.md)
+   1. [メガロムカートリッジとして使う方法](docs/ROMemulator.md)
 
 各種機能
 
@@ -104,6 +106,10 @@ ESERAMair の FW, ROM には以下のソフトウェアが使用されていま�
 - fatfs
 - Nextor
 - JSZip
+- TinyUSB
+- Mbed TLS
+- QRCode.js
+- zxing-wasm and ZXing-C++
 
 Copyright やライセンス原文は [LICENSE.thirdparty.md](LICENSE.thirdparty.md) を参照ください。
 

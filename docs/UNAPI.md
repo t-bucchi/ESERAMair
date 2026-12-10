@@ -47,11 +47,11 @@ ESERAMair の Nextor driver では Ethernet UNAPI は提供せず、TCP/IP UNAPI
 - DNS による名前解決
 - UDP 通信
 - TCP 通信
+- TCP passive（TCPサーバ機能、接続待ち受け）
 - DHCP / 固定 IP などのネットワーク設定
 
 **未実装**
 - RAW IP
-- TCP passive (TCPサーバ機能)
 
-PING.COM や HGET.COM, HUB.COM などは動作することを確認していますが、やや不安定です。
+PING.COM、HGET.COM、HUB.COM などの動作を確認しています。TCP passive も実機で試験済みですが、TCP/IP UNAPI は実験的な実装のため、対応アプリケーションやネットワーク環境によって動作に差が出る場合があります。
 [konamiman さんのページ](https://www.konamiman.com/msx/msx-e.html#networking) にアプリケーションが公開されていますので使ってみてください。

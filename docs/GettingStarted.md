@@ -88,13 +88,16 @@ mDNS が使えない環境(別のサブネットなど)ではこの IPアドレ�
 お疲れ様でした。USB経由の操作はここまでです。
 
 
-## Nextor ROMイメージの書き込み (RAMディスクとして使う場合)
+## Nextor のインストール (RAMディスクとして使う場合)
 
 ESERAMair はメガロムカートリッジと、RAMディスクカートリッジとして使うことができます。
 
 ここでは、ESERAMair を 896kB のRAMディスクカートリッジとして使ってみましょう。
 
 ※ここからは USB 経由での電源供給だけでなく、MSXに装着して電源を入れることでも同様の操作が可能です。
+
+> [!NOTE]
+> もっと詳しいRAMディスクとしての使い方は [RAMディスクとして使う方法](ESERAMdisk.md) を参照ください。
 
 ### 1. DIPSW を確認
 
@@ -106,16 +109,9 @@ Nextor を使うには、MegaROMモードで8kバンク設定である必要が�
 3. フラットROM ON/OFF → OFF
 4. WriteProtect OFF/ON → OFF
 
-### 2. ROMイメージをダウンロードする
+<img width="500" src="image/dipsw.jpg">
 
-[Releases/latest](https://github.com/t-bucchi/ESERAMair/releases/latest) から、Nextor ROM `nextor-eseramair-{VER}.rom` (以下、`nextor-eseramair.rom`) をダウンロードします。
-
-> [!NOTE]
-> Releases の中には `experimental:` で始まる実験版が含まれています。正式リリースは `pico vX.X, rom vX.X.X`のようなタイトルになっています。
->
-> また、最新の正式リリースには **Latest** の印があるのでそれを参考に最新をダウンロードしてください。
-
-### 3. ブラウザからESERAMairにアクセスする
+### 2. ブラウザからESERAMairにアクセスする
 
 お使いのブラウザで、`http://eseram.local/` もしくは `http://IPアドレス/` を開いてください。
 ESERAMair は mDNS に対応しているので、同一のサブネット内であれば `eseram.local` でアクセスすることが可能です。
@@ -128,32 +124,23 @@ ESERAMair は mDNS に対応しているので、同一のサブネット内で�
 
 <img width="600" src="image/page.png">
 
-### 4. NextorROMを書き込む
+### 3. NextorをインストールしてFormatする
 
-ブラウザの「ROM Image Operation」の「Upload」を押下するとダイアログが開きます。`nextor-eseramair.rom` を選択して「Upload」を押すと `nextor-eseramair.rom` が ESERAMair にアップロードされます。
-
-「Clear the SRAM before uploading the ROM」にチェックを入れると、アップロード前にSRAMをクリアします。基本的にチェックを入れてください。
-
-すでにESERAMair内にファイルが格納されていて、ファイルを消さずにNextorROMのみを更新したいときはチェックを外してください。
-
-<img width="500" src="image/upload-rom.png">
-
-> [!NOTE]
-> ページの赤枠に `nextor-eseramair.rom` をドラッグアンドドロップすることでもアップロードすることができます。
->
-> <img width="300" src="image/upload-rom-2.png">
-
-### 5. Formatする
-
-`nextor-eseramair.rom`を書き込むと、「FAT Image Operation」側が有効になります。
-
-初期状態ではファイルシステムが書き込まれていないため Format を押してフォーマットします。
+上部の「FAT Image Operation」に「Format」というボタンがあります。ここをクリックします。
 
 <img width="600" src="image/format.png">
 
-フォーマットが完了すると、下のファイルリストも有効化されます。
+すると確認ダイアログが開きます。
 
-この状態になればファイルを操作できます。
+<img width="400" src="image/format-dialog.png">
+
+「Install Nextor」は初期状態でチェックされています。初めて設定するときはチェックしたままにしてください。ファームウェアに内蔵された Nextor ROM が ESERAMair にインストールされます。
+
+「Skip formatting (install Nextor only)」は初期状態ではオフです。初回セットアップではオフのままにして、NextorのインストールとRAMディスクのフォーマットを行ってください。フォーマットするとRAMディスク内のファイルはすべて消去されます。
+
+すでに保存されているファイルを残してNextorだけ更新したい場合は、「Install Nextor」をオンにしたまま「Skip formatting (install Nextor only)」をオンにしてください。Nextorだけをインストールし、RAMディスクはフォーマットしません。「Install Nextor」をオフにすると、Skip formatting は選択できず、Formatだけが実行されます。
+
+フォーマットが完了してこの状態になればファイルを操作できます。
 
 <img width="600" src="image/ready.png">
 
@@ -163,8 +150,9 @@ ESERAMair は mDNS に対応しているので、同一のサブネット内で�
 >
 > 1024kBのうち、Nextor kernel と ESERAMair ドライバで 128kB を消費します。
 
+この状態でMSX本体にカートリッジを挿して電源を入れれば、RAMディスクとして使えるようになります。
 
-## ファイルの upload / download / rename / delete
+## ファイルをアップロードする
 
 画面下部の「Upload File」からファイル単体のアップロードをすることができます。
 
@@ -173,8 +161,15 @@ ESERAMair は mDNS に対応しているので、同一のサブネット内で�
 > [!NOTE]
 > 上の画像の赤枠の領域にファイルをドラッグアンドドロップすることでもアップロードすることができます。
 
+例えば以下のような内容でTEST.BASを作成します。
 
-MSX のファイル名は 8.3 形式である必要があるため、MSX側のファイル名を「File name:」に入力した上で「Upload」ボタンを押すことでアップロードすることができます。
+```TEST.BAS
+10 PRINT "Hello, MSX!!"
+```
+
+このファイルを Upload File にドラッグアンドドロップします。File Name: には自動で `TEST.BAS` が入るはずです。MSX のファイル名は 8.3 形式である必要があります。ロングファイルネームは使えません。
+
+MSX側のファイル名を「File name:」に入力した上で「Upload」ボタンを押すことでアップロードすることができます。
 
 > [!Warning]
 > 現時点では英数字のみに対応しており、カタカナ、ひらがなは未対応です。
@@ -182,48 +177,6 @@ MSX のファイル名は 8.3 形式である必要があるため、MSX側の�
 アップロードが完了すると以下のようにファイル一覧に追加されます。
 
 <img width="600" src="image/upload-file-2.png">
-
-> [!NOTE]
-> MSX-DOS2 を使用中にファイルのアップロードを行うと、カレントディレクトリが ¥ に戻ってしまいます。
-> Webからの書き込みを MSX に認識させるために、一度ディスクを取り出した状態にするための制限です。
-
-### ファイルのダウンロード
-
-ファイルをダウンロードするには、ダウンロードしたいファイルの左端のチェックボックスにチェックを入れてください。
-
-ヘッダのチェックボックスを使うと、表示中の一覧を一括選択/一括解除できます。
-
-<img width="600" src="image/file-download-rename.png">
-
-チェックした状態で画面上部の「Download」ボタンで、選択中のファイルやディレクトリをPCへダウンロードできます。
-
-- ファイルを1つだけ選択した場合:
-  - そのファイルをそのままダウンロードします
-- 複数ファイルを選択した場合:
-  - `.zip` 形式でまとめてダウンロードします
-- ディレクトリを選択した場合:
-  - 配下のファイルも含めて `.zip` 形式でダウンロードします
-
-### ファイルやディレクトリの削除
-
-画面上部の「Delete」ボタンで、チェックしたファイルやディレクトリを削除できます。
-
-<img width="600" src="image/file-download-rename.png">
-
-ディレクトリを選択した場合は、配下のファイルやサブディレクトリもまとめて削除されます。
-
-> [!WARNING]
-> 削除したファイルやディレクトリは元に戻せません。特にディレクトリを削除する場合は、配下も含めて消える点に注意してください。
-
-### ファイル名の変更
-
-ファイル一覧の右端にある Rename アイコンを押すと、ファイル名やディレクトリ名を変更できます。
-
-- 新しい名前は MSX の 8.3 形式で入力してください
-- 今のところ、ひらがな半角カタカナなどは入力できません
-- すでに同じ名前のファイルやディレクトリがある場合は変更できません
-
-入力内容に問題があると、入力欄が赤または黄色で表示され、「Rename」ボタンは押せません。
 
 ## MSX側からファイルの確認
 
@@ -239,40 +192,19 @@ NextorのRAMDISK機能を使うためにはメインメモリ 64kB 以上の MSX
 
 <img width="500" src="image/files.png">
 
-MSX側で作成したファイルもブラウザをリロードすれば見えるはずです。
+`LOAD "TEST.BAS"; RUN` なども試してみてください。`Hello, MSX!!` を表示されましたか？
+
+同様に、MSX側で作成したファイルもブラウザをリロードすればファイルリストに表示されるはずです。
 これで自由に PC と MSX でファイルのやり取りができます。
 
-おめでとうございます！ ESERAMair が使えるようになりました。
+**おめでとうございます！ ESERAMair が使えるようになりました！**
 
-# その他の操作
+ここに書いた機能以外にも、ファイルのダウンロード、ディスクイメージのアップロードなど他にも色々な機能があります。
+以下のリンク先も読んでみてください。
 
-## ディスクイメージのダウンロード
+- [RAMディスクとして使う方法](ESERAMdisk.md)
+- [ロム/メガロムカートリッジとして使う方法](ROMemulator.md)
 
-ディスクの内容のみを保存するのであれば、「FAT Image Operation」の「Download」をクリックしてください。
-
-"fatimage.bin" というファイル名でダウンロードできます。
-サイズは 896kB 固定です。
-
-<img width="600" src="image/download.png">
-
-Nextor kernel 等も込みで、1MB の SRAM 内容全てをダウンロード(バックアップ)したいときは「ROM Image Operation」の「Download」をクリックしてください。
-
-## ディスクイメージのアップロード
-
-上記でバックアップしたESERAMのディスクイメージだけでなく、2DD の.DSK ファイルイメージをアップロードすることで、ディスクを挿入したように見せかけることもできます。
-
-<img width="600" src="image/upload-fat.png">
-
-.DSK ファイルをアップロードした場合は、そのイメージの容量になります。896kB 分使えるわけではないのでご注意ください。
-
-## メガロムイメージのアップロード
-
-「ROM Image Operation」の「Upload」からメガロムイメージをアップロードすることができます。
-
-> [!Warning]
-> 似非RAMディスクの内容は破壊されますのでご注意ください。
-
-起動させる際には 8k/16k のバンクサイズスイッチを適切に切り替えてください。一致していないと起動しませんのでご注意ください。
 
 # LEDの状態
 
@@ -360,33 +292,3 @@ SRAMへの書き込みを禁止するスイッチです。
   - 書き込み許可
 - ON(奥側)
   - 書き込み禁止
-
-# 起動画面
-
-nextor-eseramair.rom の起動時に以下のような画面が表示されます。
-ここでも IP アドレスを確認することができます。
-
-> [!NOTE]
-> ゲームのROMが書いてあるなど、nextor-eseramair.rom が書かれていない時は表示されません。
-> その場合は[USBを接続して](#3-setwifi-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A7ssid%E3%81%A8%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%97%E3%81%BE%E3%81%99)IPアドレスをご確認ください。
-
-<img width="500" src="image/bootinfo.png">
-
-以下の内容が表示されます。
-
-- Driver:
-   - nextor-eseramair.rom のバージョン
-- Pico:
-   - Raspberry Pi Pico 2W に書き込まれたファームウェアのバージョン
-- CPLD:
-   - CPLDのバージョン
-- IP:
-   - 取得したIPアドレス (WiFi接続成功時)
-- WebUI:
-   - ブラウザでアクセスする URL
-- NTP:
-   - NTPで取得した現在の日時
-
-MSX2以上の機種では、Tを押しながら電源を入れると、NTPで取得した時刻をRTCに設定することができます。
-
-<img width="500" src="image/bootinfo-ntp.png">

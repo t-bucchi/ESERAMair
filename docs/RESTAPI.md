@@ -103,6 +103,18 @@ $ curl http://192.168.1.100:8080/hello
   - 500 Internal Server Error: バス制御取得失敗
 
 
+## POST /nextor/install
+- ファームウェアに内蔵された Nextor ROM（128 KiB）を SRAM の先頭（アドレス `0x00000`）へ書き込みます。対象領域の SRAM 内容は上書きされます。
+- Request:
+  - Body: なし
+- Response:
+  - 200 OK
+  - Content-Type: application/json
+  - Body: `{ "result": "ok" }`
+- Error:
+  - 500 Internal Server Error: Nextor ROM のサイズが不正、または SRAM への書き込みに失敗
+
+
 
 ## GET /fat/status
 - FATドライバおよびマウント状態を返します（状態照会エンドポイント）。
