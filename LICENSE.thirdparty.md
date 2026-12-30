@@ -472,12 +472,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## jsQR
-
-- https://github.com/cozmo/jsQR/blob/master/LICENSE
-- Version 1.4.0 is vendored in `pico/fs/qr-decode.js` as the single-code fallback decoder.
-- Licensed under Apache License 2.0. The full license text is included in the vendored file and in the `microrl-remaster` section above.
-
 ## zxing-wasm and ZXing-C++
 
 - https://github.com/Sec-ant/zxing-wasm/tree/v3.1.8

@@ -54,6 +54,7 @@ $ curl http://192.168.1.100:8080/hello
 
 ## POST /ram
 - SRAMにデータを書き込みます。
+- 書き込み範囲がFAT領域（`0x20000`以降）と重なる場合は、ボディ全体を書き終えた後にメディア変更を通知します。
 - Parameters:
   - start (optional): 書き込み開始アドレス（省略時0）
 - Request:
@@ -75,12 +76,13 @@ $ curl http://192.168.1.100:8080/hello
   - `size`: 実際に書き込んだバイト数（`Content-Length` と一致）
 - Error:
   - 400 Bad Request: `start` が範囲外など
-  - 500 Internal Server Error: バス制御取得失敗など
+  - 500 Internal Server Error: バス制御取得、SRAM書き込み、またはメディア変更通知の失敗
 
 
 
 ### POST /ram/fill
 - SRAMを特定のデータで埋め尽くします。
+- 書き込み範囲がFAT領域（`0x20000`以降）と重なる場合は、埋め終わった後に `POST /ram` と同じメディア変更通知を行います。
 - Parameters:
   - start: 書き込み開始アドレス(省略したら0)
   - size: 書き込みサイズ(省略したら末尾まで)
@@ -100,7 +102,7 @@ $ curl http://192.168.1.100:8080/hello
   - `size`: 実際に埋めたバイト数
 - Error:
   - 400 Bad Request: start + size がSRAM範囲外
-  - 500 Internal Server Error: バス制御取得失敗
+  - 500 Internal Server Error: SRAM書き込みまたはメディア変更通知の失敗
 
 
 ## POST /nextor/install
@@ -294,8 +296,9 @@ $ curl http://192.168.1.100:8080/hello
 
 ## POST /fat/format
 - FATファイルシステムをフォーマットします。
+- フォーマットが完了した後にメディア変更を通知します。
 - Request:
   - Body: なし
 - Response:
   - 200 OK: フォーマット成功（Body: `{"result":"ok"}`）
-  - 500 Internal Server Error: フォーマット失敗
+  - 500 Internal Server Error: フォーマットまたはメディア変更通知の失敗
